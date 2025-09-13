@@ -1,25 +1,12 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from .models import Post
 
-posts=[
-    {
-        'author':'Salai David Poi Hlan',
-        'title':'BLog Post1',
-        'content':'First post content',
-        'date_posted':'13 September 2025'
-    },
-       {
-        'author':'Jane Doe',
-        'title':'BLog Post2',
-        'content':'Second post content',
-        'date_posted':'14 September 2025'
-    }
-]
 
 
 def home(request):
     context={
-        'posts':posts
+        'posts':Post.objects.all()
     }
     return render(request,'blog/home.html',context)
 
